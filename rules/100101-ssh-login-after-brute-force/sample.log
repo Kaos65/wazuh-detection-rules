@@ -1,0 +1,6 @@
+Nov 22 10:15:01 ubuntu-lab sshd[2401]: Failed password for lab.user1 from 203.0.113.50 port 51122 ssh2
+Nov 22 10:15:04 ubuntu-lab sshd[2401]: Failed password for lab.user1 from 203.0.113.50 port 51124 ssh2
+Nov 22 10:15:07 ubuntu-lab sshd[2403]: Failed password for root from 203.0.113.50 port 51126 ssh2
+Nov 22 10:15:10 ubuntu-lab sshd[2403]: Failed password for root from 203.0.113.50 port 51128 ssh2
+Nov 22 10:15:13 ubuntu-lab sshd[2405]: Failed password for lab.user1 from 203.0.113.50 port 51130 ssh2
+Nov 22 10:15:20 ubuntu-lab sshd[2407]: Accepted password for lab.user1 from 203.0.113.50 port 51132 ssh2

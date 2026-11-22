@@ -1,0 +1,19 @@
+<!--
+  100101 - Successful SSH login from an IP that just brute-forced us
+  The current event must be an SSH login success (built-in 5715), and
+  rule 100100 must have fired for the SAME source IP in the last 10 minutes.
+  40112 is also listed as a parent: that built-in rule ("failures followed
+  by a success") can match the same event first and would otherwise hide
+  this rule.
+-->
+<rule id="100101" level="13" timeframe="600">
+  <if_sid>5715,40112</if_sid>
+  <if_matched_sid>100100</if_matched_sid>
+  <same_srcip />
+  <description>SSH login succeeded for $(dstuser) from $(srcip) after a brute force from the same IP.</description>
+  <mitre>
+    <id>T1110.001</id>
+    <id>T1078</id>
+  </mitre>
+  <group>authentication_success,ssh_bruteforce,</group>
+</rule>
