@@ -1,0 +1,15 @@
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,21,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,22,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,23,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,25,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,53,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,80,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,110,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,135,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,139,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,143,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,443,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,445,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,993,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,3389,0,S,1234567890,,1024,,mss
+Nov 22 10:40:01 pfsense.lab.local filterlog[24117]: 5,,,1000000103,em0,match,block,in,4,0x0,,64,40213,0,none,6,tcp,44,203.0.113.77,10.10.10.20,51234,8080,0,S,1234567890,,1024,,mss

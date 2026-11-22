@@ -1,0 +1,17 @@
+<!--
+  100120 - Possible port scan seen by pfSense
+  Fires when one source IP is blocked (built-in rule 87701) on 15
+  DIFFERENT destination ports within 30 seconds.
+  The built-in rule 87702 counts any 18 blocks in 45 s, even to the same
+  port; counting different ports is a much stronger sign of a scan.
+-->
+<rule id="100120" level="10" frequency="15" timeframe="30" ignore="120">
+  <if_matched_sid>87701</if_matched_sid>
+  <same_srcip />
+  <different_dstport />
+  <description>pfSense: possible port scan from $(srcip), blocked on 15 or more different ports within 30 seconds.</description>
+  <mitre>
+    <id>T1046</id>
+  </mitre>
+  <group>recon,port_scan,</group>
+</rule>
