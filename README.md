@@ -6,6 +6,6 @@ Custom Wazuh detection rules from my home lab, mapped to MITRE ATT&CK.
 
 ## How this was built
 
-Built with AI assistance (Claude Code).
+Built with the help of AI (Claude Code).
 
 What I did myself: TODO, filled in as the project progresses.
