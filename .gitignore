@@ -25,8 +25,9 @@ archives.json
 *.evtx
 *.pcap
 *.log
-# ...but DO save our synthetic sample logs (the "!" means "except")
+# ...but DO save our synthetic test logs (the "!" means "except")
 !sample.log
+!benign.log
 
 # --- Windows / Mac junk files ---
 Thumbs.db
