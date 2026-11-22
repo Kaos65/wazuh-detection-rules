@@ -1,0 +1,43 @@
+# ============================================================
+# .gitignore - files git must NEVER save in this repo.
+# Note: comments must be on their own line in this file.
+# ============================================================
+
+# --- Secrets: API keys, passwords, certificates ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+
+# --- Wazuh files that can hold secrets ---
+# ossec.conf can contain integration API keys (e.g. VirusTotal)
+ossec.conf
+# client.keys holds the agent authentication keys
+client.keys
+
+# --- Raw lab data: may contain real hostnames, IPs or usernames ---
+private/
+alerts.json
+archives.json
+*.evtx
+*.pcap
+*.log
+# ...but DO save our synthetic sample logs (the "!" means "except")
+!sample.log
+
+# --- Windows / Mac junk files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Editor settings ---
+.vscode/
+.idea/
+
+# --- Python (for the optional checker script) ---
+__pycache__/
+*.pyc
+.venv/
