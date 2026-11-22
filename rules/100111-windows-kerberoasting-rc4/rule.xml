@@ -1,0 +1,22 @@
+<!--
+  100111 - Possible Kerberoasting (RC4 service ticket)
+  Event 4769 = a Kerberos service ticket was requested (logged on the DC).
+  Encryption type 0x17 = RC4, which is much faster to crack offline than AES.
+  Attackers request RC4 tickets for service accounts on purpose.
+  Excluded: computer accounts (names ending in $) and krbtgt.
+  Parents: 60106 (Windows logon success, includes 4769) AND 92651.
+  92651 is a silent (level 0) built-in child of 60106 that matches any
+  event with a client IPv4 address - which real 4769 events have - so
+  without listing it here, this rule would never be reached.
+-->
+<rule id="100111" level="12">
+  <if_sid>60106,92651</if_sid>
+  <field name="win.system.eventID">^4769$</field>
+  <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+  <field name="win.eventdata.serviceName" negate="yes">\$$|^krbtgt$</field>
+  <description>Possible Kerberoasting: RC4 service ticket for $(win.eventdata.serviceName) requested by $(win.eventdata.targetUserName).</description>
+  <mitre>
+    <id>T1558.003</id>
+  </mitre>
+  <group>kerberos,kerberoasting,</group>
+</rule>
