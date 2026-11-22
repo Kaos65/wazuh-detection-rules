@@ -1,0 +1,14 @@
+<!--
+  100102 - Linux user added to an admin group with usermod
+  Needs the custom "usermod" decoder (decoder.xml in this folder).
+  sudo = Ubuntu/Debian admin group, wheel = RHEL/Fedora, admin = older Ubuntu.
+-->
+<rule id="100102" level="10">
+  <decoded_as>usermod</decoded_as>
+  <field name="group">^sudo$|^wheel$|^admin$</field>
+  <description>Linux: user $(dstuser) added to admin group $(group) with usermod.</description>
+  <mitre>
+    <id>T1098</id>
+  </mitre>
+  <group>account_changed,privilege_change,</group>
+</rule>

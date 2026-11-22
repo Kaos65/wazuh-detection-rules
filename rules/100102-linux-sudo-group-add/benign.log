@@ -1,0 +1,2 @@
+Nov 22 10:25:01 ubuntu-lab usermod[3021]: add 'lab.user2' to shadow group 'sudo'
+Nov 22 10:26:01 ubuntu-lab usermod[3088]: add 'lab.user2' to group 'docker'

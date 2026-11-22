@@ -1,0 +1,19 @@
+<!--
+  Custom decoder for "usermod" group changes (Ubuntu / Debian).
+  Wazuh 4.14 has no built-in decoder for these lines, so without this
+  no rule can ever fire on them.
+  Example log line:
+    usermod[3021]: add 'lab.user2' to group 'sudo'
+  Note: Ubuntu also writes "add 'x' to shadow group 'sudo'". The regex
+  only matches "to group", so we don't get two alerts for one change.
+-->
+<decoder name="usermod">
+  <program_name>^usermod$</program_name>
+</decoder>
+
+<decoder name="usermod-group-add">
+  <parent>usermod</parent>
+  <prematch>^add '</prematch>
+  <regex type="pcre2">^add '([^']+)' to group '([^']+)'</regex>
+  <order>dstuser,group</order>
+</decoder>
