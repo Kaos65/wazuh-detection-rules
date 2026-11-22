@@ -1,0 +1,18 @@
+<!--
+  100100 - SSH brute force against real accounts (faster than built-in 5763)
+  Fires when one source IP fails SSH login on a REAL account (built-in
+  rule 5760) 5 times within 60 seconds. Built-in 5763 needs 8 in 120 s.
+  Failures for non-existent users go to built-in 5710 instead, and are
+  already covered by built-in 5712 (8 in 120 s).
+  Design note: counting both with <if_matched_group> was tested and never
+  fired in Wazuh 4.14.10, so this rule uses <if_matched_sid>, which works.
+-->
+<rule id="100100" level="10" frequency="5" timeframe="60" ignore="120">
+  <if_matched_sid>5760</if_matched_sid>
+  <same_srcip />
+  <description>SSH brute force: 5 or more failed logins on real accounts from $(srcip) within 60 seconds.</description>
+  <mitre>
+    <id>T1110.001</id>
+  </mitre>
+  <group>authentication_failures,ssh_bruteforce,</group>
+</rule>
