@@ -1,0 +1,20 @@
+<!--
+  100112 - Member ADDED to a privileged AD group (enrichment rule)
+  Wazuh already alerts (level 12) on ANY change to these groups, matched
+  by SID, but the alert only says e.g. "Domain Admins Group Changed":
+    60154 Administrators (S-1-5-32-544)   60159 Domain Admins (...-512)
+    60166 Schema Admins (...-518)         60167 Enterprise Admins (...-519)
+  This child rule fires only for ADDITIONS (4728 global, 4732 local,
+  4756 universal group) - the attacker's move - at a higher level, and
+  says who was added, to which group, and by whom.
+  Removals still alert through the built-in rules.
+-->
+<rule id="100112" level="13">
+  <if_sid>60154,60159,60166,60167</if_sid>
+  <field name="win.system.eventID">^4728$|^4732$|^4756$</field>
+  <description>$(win.eventdata.memberName) added to privileged group $(win.eventdata.targetUserName) by $(win.eventdata.subjectUserName).</description>
+  <mitre>
+    <id>T1098</id>
+  </mitre>
+  <group>group_changed,privilege_change,</group>
+</rule>
